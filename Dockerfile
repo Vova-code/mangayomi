@@ -51,4 +51,6 @@ RUN apt-get install -y /tmp/mangayomi.deb \
     && rm -f /tmp/mangayomi.deb \
     && rm -rf /var/lib/apt/lists/
 
-EXPOSE 3000 3001
+# Webtop HTTP listener
+ENV CUSTOM_PORT=3013
+EXPOSE 3013
