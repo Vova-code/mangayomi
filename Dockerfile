@@ -6,7 +6,7 @@ ENV PATH="/root/.cargo/bin:/opt/flutter/bin:${PATH}"
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates curl git unzip xz-utils build-essential clang cmake ninja-build \
     pkg-config libgtk-3-dev libwebkit2gtk-4.1-dev libmpv-dev libsecret-1-dev \
-    liblzma-dev libstdc++-dev
+    liblzma-dev
 RUN git clone --depth 1 --branch 3.27.4 https://github.com/flutter/flutter.git /opt/flutter \
     && git config --global --add safe.directory /opt/flutter \
     && flutter config --no-analytics --enable-linux-desktop \
