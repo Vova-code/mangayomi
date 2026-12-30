@@ -24,8 +24,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=build /src/build/linux/x64/release/bundle/ /opt/mangayomi/
 RUN mkdir -p /etc/xdg/autostart \
-    && printf '%s\\n' '#!/bin/sh' 'export LD_LIBRARY_PATH="/opt/mangayomi/lib:${LD_LIBRARY_PATH:-}"' 'exec /opt/mangayomi/mangayomi "$@"' > /usr/local/bin/start-mangayomi \
+    && printf '%s\n' '#!/bin/sh' 'export LD_LIBRARY_PATH="/opt/mangayomi/lib:${LD_LIBRARY_PATH:-}"' 'exec /opt/mangayomi/mangayomi "$@"' > /usr/local/bin/start-mangayomi \
     && chmod +x /usr/local/bin/start-mangayomi \
-    && printf '%s\\n' '[Desktop Entry]' 'Type=Application' 'Name=Mangayomi' 'Exec=/usr/local/bin/start-mangayomi' 'Terminal=false' > /etc/xdg/autostart/mangayomi.desktop
+    && printf '%s\n' '[Desktop Entry]' 'Type=Application' 'Name=Mangayomi' 'Exec=/usr/local/bin/start-mangayomi' 'Terminal=false' > /etc/xdg/autostart/mangayomi.desktop
 ENV CUSTOM_PORT=3013
 EXPOSE 3013
